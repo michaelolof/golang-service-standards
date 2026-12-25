@@ -176,13 +176,13 @@ Generated from the "Rules at a glance" tables. Don't edit it by hand. Each docum
 | SEC-24 | Capability tokens and links are bound to their tenant and resource, expire, and are redeemed atomically when single-use. |
 | SEC-25 | Secrets stay out of URL errors, comparisons are constant-time, and GET endpoints don't return secrets to roles that don't need them. |
 | SEC-26 | Security audits follow `security-audit.md`: read-only until findings are approved, and a finding counts only once it's proven. |
-| SEC-27 | The project's primary dependencies are checked against attack publications, exploited-vulnerability lists and CVEs at least every 7 days. Their own dependencies aren't looked up. `security-checks.md` records each run, and the next work to start runs any check that's due. |
+| SEC-27 | The project's primary dependencies are checked against attack publications, exploited-vulnerability lists and CVEs at least every 7 days. Their own dependencies aren't looked up. `security-checks.md` records each run, and the next work to start runs any check that's due. A research session reads no project files, so it doesn't run the check (RES-3). |
 
 ## [09 · Collaboration: how engineers and agents work on a task](09-collaboration.md)
 
 | ID | Rule |
 |---|---|
-| COL-1 | Instructions are applied in a fixed priority order. General best practice never overrides the standard. |
+| COL-1 | Instructions are applied in a fixed priority order. General best practice never overrides the standard. What a feature should do comes from its approved research target, which is where the world's practice is weighed (RES-2). |
 | COL-2 | Every task starts with a brief whose "Completed when" lines are its acceptance criteria. |
 | COL-3 | The agent reads before it writes, then lists ambiguities and proposed cases. The engineer resolves them. |
 | COL-4 | Acceptance tests come first: the promises a task adds or changes, as flows, then the core and integration tests. The implementer is never their only author. |
@@ -190,20 +190,20 @@ Generated from the "Rules at a glance" tables. Don't edit it by hand. Each docum
 | COL-6 | Implement in small steps, each ending green. Change only what the task needs. |
 | COL-7 | Refine against the standard with tests green, then run `task check`. |
 | COL-8 | `completed` means fully implemented, tested, verified when possible, and meeting the requirement. The agent marks it without asking, and reports completed or not completed, with the evidence. Never "should work". |
-| COL-9 | When a workstream's last task is `completed`, the agent writes a completion document straight away, without being asked: a standalone HTML file in `completion/`, written and checked in a browser as COL-22 requires, covering everything it did, why, the impact, code sources, many scenarios, any database change, every transaction used instead of one statement, and every broken promise the flows found. A small change with no plan or task list entry gets one too. It makes the case for the work honestly, and it must not lie. |
+| COL-9 | When a workstream's last task is `completed`, the agent writes a completion document straight away, without being asked: a standalone HTML file in `completion/`, written and checked in a browser as COL-22 requires, covering everything it did, why, the impact, code sources, many scenarios, any database change, every transaction used instead of one statement, every broken promise the flows found, and how far it delivers each target item. A small change with no plan or task list entry gets one too. It makes the case for the work honestly, and it must not lie. |
 | COL-10 | Only the engineer marks a task or a workstream `done`, by an explicit instruction after reviewing it. Review covers four concerns: works, solves the real problem, fits, reads well. |
-| COL-11 | Stop rules: two failed attempts, growing scope, a request that breaks the standard, a scope status that doesn't match what the agent finds, or pressure to skip a step. |
+| COL-11 | Stop rules: two failed attempts, growing scope, a request that breaks the standard, a scope status that doesn't match what the agent finds, work that can't meet its target as written, or pressure to skip a step. |
 | COL-12 | Autonomy is granted per task type and earned through measured results. |
 | COL-13 | Every repeated correction becomes a rule, a check, or a canonical example. |
-| COL-14 | Everything written for a person uses clear, approachable language, with a practical example and a code source. |
-| COL-15 | Each project keeps one living `tasklist.md`: a tracker table grouped into phases that each deliver something useful, linked to a section per task. A task can only depend on tasks above it. A dependency in another workstream that isn't `done` yet is a warning, not a blocker. Each scope is marked `greenfield`, `existing` or `unconfirmed`. The engineer sets it when the task list or a task is written, so the agent asks and never assumes, and nothing is planned or changed while it's `unconfirmed`. |
-| COL-16 | Each task being worked on is detailed in an implementation plan, an HTML page in `implementation/`, which the engineer approves before work starts. A plan that adds or changes a write lists each transaction it will use instead of one statement, with its justification and impact. A plan that changes what a caller sees lists each promise it adds or changes, with the flow that will prove it. All the work one plan covers is one workstream. |
+| COL-14 | Everything written for a person uses clear, approachable language, with a practical example and a code source, or for research, the passage in an outside source. |
+| COL-15 | Each project keeps one living `tasklist.md`: a tracker table grouped into phases that each deliver something useful, linked to a section per task. Its tasks come from the gap between each approved target and what exists, and each task names the target items it delivers. A task can only depend on tasks above it. A dependency in another workstream that isn't `done` yet is a warning, not a blocker. Each scope is marked `greenfield`, `existing` or `unconfirmed`. The engineer sets it when the task list or a task is written, so the agent asks and never assumes, and nothing is planned or changed while it's `unconfirmed`. |
+| COL-16 | Each task being worked on is detailed in an implementation plan, an HTML page in `implementation/`, which the engineer approves before work starts. A plan that adds or changes a write lists each transaction it will use instead of one statement, with its justification and impact. A plan that changes what a caller sees lists each promise it adds or changes, with the flow that will prove it. A plan never changes a target item. All the work one plan covers is one workstream. |
 | COL-17 | Every implementation plan has a table of all the sub-tasks needed to finish it end to end, in the task list's format, with temporary IDs that exist only in that plan. |
-| COL-18 | Only the engineer deletes a proposal, implementation plan or completion document. A finished plan stays in the folder until the engineer explicitly says to delete it. |
+| COL-18 | Only the engineer deletes a proposal, implementation plan, completion document, or anything in `research/`. A finished plan stays in the folder until the engineer explicitly says to delete it. |
 | COL-19 | A workstream goes to the engineer whole, implemented end to end. Never ask for `done` on part of it unless the engineer asked for that. If an item must be `done` before another in the same workstream or phase, ask first. |
 | COL-20 | A session runs at most one subagent at a time, only when it's justified, and says why before starting it. |
 | COL-21 | Number every finding, piece of feedback, decision, concern, question and warning you report, in chat and in documents. A number means one item for the whole conversation or document: never restart at 1, reuse one, or number any other list. The numbers are for the engineer to point at. Never write one without saying what the item is. |
-| COL-22 | Proposals, implementation plans and completion documents are standalone HTML pages that read like a clear technical blog post: a walkthrough of the problem, the change and the reasoning, so the engineer can decide from the page alone. Every change is shown as code, with syntax highlighting: today's code with its source, what a caller sees before and after, the diff, the new code and its tests. Visual cues each do a job, colour always has a legend, and a change to a flow between services or to states gets a diagram. Each page is checked in a browser before it's sent. |
+| COL-22 | Research targets, proposals, implementation plans and completion documents are standalone HTML pages that read like a clear technical blog post: a walkthrough of the problem, the change and the reasoning, so the engineer can decide from the page alone. Every change is shown as code, with syntax highlighting: today's code with its source, what a caller sees before and after, the diff, the new code and its tests. A research target has no code, so it shows each behaviour as an example. Visual cues each do a job, colour always has a legend, and a change to a flow between services or to states gets a diagram. Each page is checked in a browser before it's sent. |
 
 ## [10 · Adoption: how a project takes on this standard](10-adoption.md)
 
@@ -216,3 +216,20 @@ Generated from the "Rules at a glance" tables. Don't edit it by hand. Each docum
 | ADO-5 | `task check` runs every check, and it's a required check on the default branch. |
 | ADO-6 | An existing project fixes everything first, its tests included. |
 | ADO-7 | A rule changes through a PR on the standard, approved by its owner. Projects upgrade with a normal PR. |
+
+## [11 · Research: what a feature should be, before it's built](11-research.md)
+
+| ID | Rule |
+|---|---|
+| RES-1 | Every project has a north star, `research/northstar.md`: who the product serves, the one outcome that shows it works for them, the goals with their measures and the order they win in, and what it will never do. The engineer sets it, and every target is judged against it. |
+| RES-2 | Every feature is researched, and its target approved, before any task for it is written. The engineer starts the research with a brief, and everything it produces lives in `research/<feature>/`. |
+| RES-3 | Research isn't anchored on what exists. Its roles read the north star, the brief and sources outside the project, never the project's code, docs or plans. A target says what a feature does, never how it's built, and effort never decides it. |
+| RES-4 | The bar is "show me". Every claim carries evidence: a source's own text with its passage and date, or a test anyone can run again. A claim without it is unverified, and nothing rests on it. |
+| RES-5 | Four roles, each in its own session: the researcher, the critic, the red team and the blue team. They share files, never conversations, and each writes only its own. Two different LLMs whenever the project can use two. No file a role reads says which model wrote what. |
+| RES-6 | The researcher writes the target, `research/<feature>/target.html`: how the world does it, and each target item with the goal it serves, the claims it rests on and its edge cases. |
+| RES-7 | The critic checks every claim at its source and marks it true, partly true, false or unverified. It gives its strongest objection even when it agrees, lists what it checked, and never edits the target. |
+| RES-8 | The red team's only job is to break the target, with concrete attacks. It fixes nothing. With two LLMs there are two red teams, and neither ever reads the other's file. |
+| RES-9 | The blue team answers every finding and every attack: fixed, with the change proved, or rejected with evidence. A defence nobody needs is dropped. |
+| RES-10 | Evidence settles a disagreement, in at most two rounds. What's still open is settled by the tie-break, and the other side stays in the target. Only a product or business call goes to the engineer, as one short entry: the recommendation first, then the other side, stated fairly. |
+| RES-11 | The ledger records every round. Before the target goes to the engineer, the critic audits it for anything dropped, softened, unsupported or left open. Which model played each role is in `roles.md`, which no role reads. |
+| RES-12 | Only the engineer approves a target. Then the code is read, and the gap between the target and what exists becomes the task list. The code changes the path to the target, never the target. Where a rule of this standard stands in a target item's way, the code follows the standard, and the rule goes to the standard's owner. |

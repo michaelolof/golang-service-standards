@@ -1,6 +1,6 @@
 # 10 · Adoption: how a project takes on this standard
 
-This says how any project consumes the standard, and what makes it mandatory for the agents and people working there. A project needs only git, Go and [Task](https://taskfile.dev), and agents also need [Playwright MCP](https://github.com/microsoft/playwright-mcp), to check proposals, plans and completion documents in a browser (COL-22). It doesn't depend on a particular git host, CI product, operating system or coding agent.
+This says how any project consumes the standard, and what makes it mandatory for the agents and people working there. A project needs only git, Go and [Task](https://taskfile.dev), and agents also need [Playwright MCP](https://github.com/microsoft/playwright-mcp), to check research targets, proposals, plans and completion documents in a browser (COL-22). It doesn't depend on a particular git host, CI product, operating system or coding agent.
 
 The standard lives in [its own git repo](https://github.com/michaelolof/golang-service-standards), with version tags. A project keeps a pinned copy of it. Three things then make it mandatory:
 1. **The agent is told.** `AGENTS.md` loads the rules at the start of every session.
@@ -201,16 +201,18 @@ Rules that no check can cover are checked in review (COL-10). A rule that keeps 
 
 ## ADO-6 · New and existing projects
 
-**New projects** start with the setup above, so they pass from the first commit.
+**New projects** start with the setup above, so they pass from the first commit. Before their first task, the engineer writes the north star, and the first feature is researched (RES-1, RES-2).
 
 **Existing projects fix everything first:**
 1. Add the standard ([ADO-1](#ado-1--add-the-standard-to-a-project)).
 2. Review `AGENTS.old.md`, any `CLAUDE.md`, and any `AGENTS.md` in a subfolder ([ADO-3](#ado-3--one-agentsmd-at-the-root-of-each-code-repo)), so agents stop following instructions that contradict the standard. Do this first.
-3. Run `task check`, and turn what fails into task-list items (COL-15).
+3. Run `task check`, and turn what fails into task-list items (COL-15). They change nothing a feature does, so they need no research (RES-2).
 4. Fix the code and the tests. Lint and archcheck read test files, so a finding on a test is fixed like any other. Bringing the existing tests up to 07 follows [the recipe below](#bringing-existing-tests-to-the-standard), as changes of their own, never inside a refactor of the code they test (TEST-14).
 5. Make `task check` a required check once it passes.
 
 New feature work waits until step 5. Every test follows [07](07-testing.md), in every project (TEST-14).
+
+Research doesn't wait for any of these steps, because it reads no code (RES-3). The engineer writes the north star, and each feature is researched while the fixes go on, so its target is approved by the time its tasks are written ([Upgrading to the release with research](#upgrading-to-the-release-with-research)).
 
 ### Bringing existing tests to the standard
 
@@ -228,7 +230,7 @@ Every existing test follows 07 (TEST-14). A project brings its tests there with 
    - Give each shared fake production's set-up, with its parity test (TEST-6).
    - Then fix each test that meets a rule it used to skip, by stating what it needs, such as an approved customer of a named kind.
 5. **Flows, one area at a time,** starting with a pilot.
-   1. Write the area's promise file first, from the API description and the feature documents (TEST-18). Don't write it from the existing flows.
+   1. Write the area's promise file first, from the API description and the feature documents, and from the feature's approved target once it has one (TEST-18). Don't write it from the existing flows. A file written before its target is approved is checked against the target once it is ([Upgrading to the release with research](#upgrading-to-the-release-with-research)).
    2. Give each existing flow a fate. It's rewritten to prove a promise as the caller (TEST-16). Or it moves beside its job handler or repository, because no caller can reach what it tests. Or it moves down to a unit or handler test.
    3. Every promise that has no flow gets one.
    4. Every removed test names its cover in a ledger: one row per test, with the test that covers its behaviour now.
@@ -339,7 +341,7 @@ Do these in this order. The first four change where code lives or when it builds
 2. Replace the test tasks with the template's, and add `test:build` to `check`'s deps. Give the editor every kind's tag ([ADO-1](#ado-1--add-the-standard-to-a-project)).
 3. Move every function out of the flow files into the harness, unchanged.
 4. Delete every test function nothing calls.
-5. Write `docs/promises/`, one area at a time, from [templates/promises.md](templates/promises.md). Write each file from the API description and the feature documents, not from the existing flows (TEST-18).
+5. Write `docs/promises/`, one area at a time, from [templates/promises.md](templates/promises.md). Write each file from the API description and the feature documents, and from the feature's approved target once it has one, not from the existing flows (TEST-18).
 6. Give each existing flow a fate:
    - it's rewritten to prove a promise as the caller (TEST-16);
    - or it moves beside its job handler or repository, because no caller can reach what it tests;
@@ -367,6 +369,27 @@ What archcheck found on three codebases before release:
 
 Each codebase also keeps the findings it had before. archcheck's run took 2 to 4 seconds on each, and up to 4 GB of memory, because the uncalled-code check builds the call graph of every test binary.
 
+### Upgrading to the release with research
+
+This release adds [11 · Research](11-research.md) and twelve rules, RES-1 to RES-12. It changes no code, no check and no build tag, so `task check` passes after the upgrade just as it did before. What changes is how work starts: every feature is researched, and its target approved, before any task for it is written.
+
+What changes for an existing project:
+- **It has a north star,** `research/northstar.md`, which the engineer writes (RES-1).
+- **Every feature is researched before its next task is written,** including the features the project already has (RES-2). The roles read no project files (RES-3).
+- **Work traces to the target.** Each task names the target items it delivers (COL-15). Plans and completion documents link to the research (COL-16, COL-9). A promise file names the target among its sources (TEST-18).
+- **The flow reads the target first.** An ambiguity about what a feature should do is answered from its target (COL-3), and work that can't meet the target as written stops and says so (COL-11).
+- **A research session doesn't run the security check,** because it reads no project files (SEC-27).
+
+Do these in this order:
+1. The engineer writes `research/northstar.md`, from [templates/northstar.md](templates/northstar.md). Nothing below starts without it.
+2. List the features behind every task that isn't `done`, in task-list order.
+3. Research each one, one at a time, in that order, as [11's "Running a research"](11-research.md#running-a-research) says. Write no new task for a feature until its target is approved. Tasks that change nothing a feature does, such as the fixes `task check` asks for, carry on meanwhile.
+4. Once a feature's target is approved, read what exists and rewrite the feature's tasks that aren't `done` from the gap (RES-12). Each task names its target items. Each target item gets a task, or goes on the task list's "Already met" list with the flow that proves it. The engineer decides what happens to a task that delivers no target item: it's cancelled, or the target is revised to include it (COL-15).
+5. A task that's `inprogress` carries on under its approved plan while its feature is researched. COL-16's check for a plan with no approved target is for plans written after the upgrade, and this one was approved before it. Once the target is approved, its plan is checked against it. If the plan builds something the target doesn't want, the plan changes first, and if that changes what the engineer approved, the agent stops and asks (COL-11, COL-16).
+6. Write each target item a caller can see into its area's promise file, with its edge cases, and add the target to the file's sources (TEST-18). Where a promise already in the file disagrees with the target, that's a finding: the flow shows whether the code meets the target, and the gap becomes a task.
+
+Work that's already `done` isn't redone for having been built before its target. Where it differs from the target, the gap shows that, and the difference becomes tasks like any other.
+
 ## What's built and what isn't
 
 | Part | Status |
@@ -380,3 +403,5 @@ Each codebase also keeps the findings it had before. archcheck's run took 2 to 4
 | `tools/testpackages`, which lists the packages that have one kind of test, for `task test:integration` (TEST-1) | Done, with a test over a fixture module, and checked against the reference's own script: the same 56 packages |
 | `templates/promises.md`, the shape of a promise file (TEST-18) | Done. archcheck's tests read it as the check reads a promise file |
 | Shared test helpers (`testharness`, `apitest`, `pagination.AssertStablePaging`, `testutils.AssertConcurrentUpdateConflicts`, the migrate-twice test, conformance suites) | To build. A project writes its own until then, from the descriptions in [07](07-testing.md) and [06](06-persistence.md). |
+| [11 · Research](11-research.md): the north star, the four roles, their prompts, and `templates/northstar.md` (RES-1 to RES-12) | Written. Every outside source the chapter cites was read at its own page on 2026-12-22. Run once end to end, with one LLM, on an invented feature in a scratch project: every role, a red team's round 2, the final audit and its round 2. No role read a project file. The two-LLM setup, with its second red team, hasn't been run. |
+| A check of a research folder's mechanical parts: every claim has a verdict, every finding and attack has a ledger row, and the inputs list names nothing from the project (RES-11) | To build. Review checks them until then. |

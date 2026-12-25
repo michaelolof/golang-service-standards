@@ -1423,7 +1423,7 @@ func sandbox(tb testing.TB) payments.Config {
 **Rule.** Every promise to a caller is written down, and a flow proves each one. A test's expected values come from the product, never from the code under test. A test that disagrees with the code is a finding.
 
 - **A promise** is something a caller can rely on, written from their side. For example: "a business the provider approved can open an account", "the same idempotency key never pays twice", or "a key without the write permission is refused".
-  - It comes from the API description, a feature document or a design.
+  - It comes from the feature's approved research target (RES-12), the API description, a feature document or a design. Each target item a caller can see becomes a promise, and its edge cases become the promise's.
   - Promises are the service's contract with its callers. They aren't TEST-17's contract tests, which check a vendor.
 - **Where.** One file per area, `docs/promises/<area>.md`, beside the committed API description in `docs/openapi` (HTTP-7). Each file has:
   - who calls the area, and the sources its promises come from;
@@ -1442,9 +1442,9 @@ func sandbox(tb testing.TB) payments.Config {
   - **Edge cases a caller can meet:** each refusal with its status and exact message, and each failure in TEST-16's point 6.
   - **Proved by:** the flow, in backticks.
 - **Expected values come from the product.**
-  - The promise and the assertions are written from the API description, the feature document and the design, before anyone reads the implementation (COL-4). That covers statuses, exact messages, field names, the spelling of each value, and the order of events.
+  - The promise and the assertions are written from the target, the API description, the feature document and the design, before anyone reads the implementation (COL-4). That covers statuses, exact messages, field names, the spelling of each value, and the order of events.
   - An expected value is never copied from what the code returned.
-  - A unit test of a rule takes its expected outcome from the feature document's rule, in the same way.
+  - A unit test of a rule takes its expected outcome from the target item or the feature document's rule, in the same way.
 - **The caller's experience is part of the promise.** A flow checks what a caller reads:
   - a refusal says what to fix, in the caller's words, and names the value it refused;
   - a refusal never blames another party for the caller's own limits;
@@ -1497,7 +1497,7 @@ require.Equal(t, "the provider refused the payment", testharness.Refusal(t, resp
 # Orders: what callers are promised
 
 **Callers:** the tenant's app, with a key that has `orders:write` and `orders:read`; an operator; and the payment provider's webhooks.
-**Sources:** the API description, and `docs/features/orders.md`.
+**Sources:** the target in `research/placing-an-order/target.html`, the API description, and `docs/features/orders.md`.
 **Operations:** `POST /api/v1/orders` · `GET /api/v1/orders/{order_id}` · `POST /api/v1/orders/{order_id}/cancel` · `GET /admin/orders/{order_id}`
 
 | ID | Promise | Varies by | Edge cases a caller can meet | Proved by |

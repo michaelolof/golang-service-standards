@@ -2,13 +2,15 @@
 
 The other documents say what the code looks like. This one says how a task gets from a request to `done` when an engineer works with a coding agent or with a colleague. The same steps apply to both.
 
+It starts once a feature's target is approved. Before any task for a feature exists, [11 · Research](11-research.md) settles what the feature should be: from the world's best practice and the project's north star, by a researcher, a critic, a red team and a blue team, without reading the code. This chapter's flow then closes the gap between that target and what exists.
+
 It draws on three sources:
 - what already works in a service's docs: an `AGENTS.md` that requires plain language, an instructions file that puts sources in priority order, and a guide that has the agent keep explaining until the engineer understands the change;
 - *The Clean Coder*, which is about how professionals work: commitments, saying no, acceptance tests, and when to stop;
 - the review corrections that started this standard. Each one is a step that was skipped.
 
 **Roles.**
-- **The engineer** is the person who owns the work. They own the problem and every decision: what the work must achieve, which trade-off to take, whether a new service or abstraction is allowed. They review the work, decide whether it's `done`, and merge. Only they can mark work `done` or delete an implementation plan. An agent is never the engineer.
+- **The engineer** is the person who owns the work. They own the problem and every decision: what the work must achieve, which trade-off to take, whether a new service or abstraction is allowed. They review the work, decide whether it's `done`, and merge. Only they can approve a research target, mark work `done` or delete an implementation plan. An agent is never the engineer.
 - **The agent** does the work inside the standard. It asks when something is ambiguous, says no when a request breaks the standard, and reports the facts. It can mark its work `completed`, never `done`.
 - **The reviewer** is a person, optionally helped by a second agent that starts with fresh context.
 
@@ -16,7 +18,7 @@ It draws on three sources:
 
 | ID | Rule |
 |---|---|
-| COL-1 | Instructions are applied in a fixed priority order. General best practice never overrides the standard. |
+| COL-1 | Instructions are applied in a fixed priority order. General best practice never overrides the standard. What a feature should do comes from its approved research target, which is where the world's practice is weighed (RES-2). |
 | COL-2 | Every task starts with a brief whose "Completed when" lines are its acceptance criteria. |
 | COL-3 | The agent reads before it writes, then lists ambiguities and proposed cases. The engineer resolves them. |
 | COL-4 | Acceptance tests come first: the promises a task adds or changes, as flows, then the core and integration tests. The implementer is never their only author. |
@@ -24,20 +26,20 @@ It draws on three sources:
 | COL-6 | Implement in small steps, each ending green. Change only what the task needs. |
 | COL-7 | Refine against the standard with tests green, then run `task check`. |
 | COL-8 | `completed` means fully implemented, tested, verified when possible, and meeting the requirement. The agent marks it without asking, and reports completed or not completed, with the evidence. Never "should work". |
-| COL-9 | When a workstream's last task is `completed`, the agent writes a completion document straight away, without being asked: a standalone HTML file in `completion/`, written and checked in a browser as COL-22 requires, covering everything it did, why, the impact, code sources, many scenarios, any database change, every transaction used instead of one statement, and every broken promise the flows found. A small change with no plan or task list entry gets one too. It makes the case for the work honestly, and it must not lie. |
+| COL-9 | When a workstream's last task is `completed`, the agent writes a completion document straight away, without being asked: a standalone HTML file in `completion/`, written and checked in a browser as COL-22 requires, covering everything it did, why, the impact, code sources, many scenarios, any database change, every transaction used instead of one statement, every broken promise the flows found, and how far it delivers each target item. A small change with no plan or task list entry gets one too. It makes the case for the work honestly, and it must not lie. |
 | COL-10 | Only the engineer marks a task or a workstream `done`, by an explicit instruction after reviewing it. Review covers four concerns: works, solves the real problem, fits, reads well. |
-| COL-11 | Stop rules: two failed attempts, growing scope, a request that breaks the standard, a scope status that doesn't match what the agent finds, or pressure to skip a step. |
+| COL-11 | Stop rules: two failed attempts, growing scope, a request that breaks the standard, a scope status that doesn't match what the agent finds, work that can't meet its target as written, or pressure to skip a step. |
 | COL-12 | Autonomy is granted per task type and earned through measured results. |
 | COL-13 | Every repeated correction becomes a rule, a check, or a canonical example. |
-| COL-14 | Everything written for a person uses clear, approachable language, with a practical example and a code source. |
-| COL-15 | Each project keeps one living `tasklist.md`: a tracker table grouped into phases that each deliver something useful, linked to a section per task. A task can only depend on tasks above it. A dependency in another workstream that isn't `done` yet is a warning, not a blocker. Each scope is marked `greenfield`, `existing` or `unconfirmed`. The engineer sets it when the task list or a task is written, so the agent asks and never assumes, and nothing is planned or changed while it's `unconfirmed`. |
-| COL-16 | Each task being worked on is detailed in an implementation plan, an HTML page in `implementation/`, which the engineer approves before work starts. A plan that adds or changes a write lists each transaction it will use instead of one statement, with its justification and impact. A plan that changes what a caller sees lists each promise it adds or changes, with the flow that will prove it. All the work one plan covers is one workstream. |
+| COL-14 | Everything written for a person uses clear, approachable language, with a practical example and a code source, or for research, the passage in an outside source. |
+| COL-15 | Each project keeps one living `tasklist.md`: a tracker table grouped into phases that each deliver something useful, linked to a section per task. Its tasks come from the gap between each approved target and what exists, and each task names the target items it delivers. A task can only depend on tasks above it. A dependency in another workstream that isn't `done` yet is a warning, not a blocker. Each scope is marked `greenfield`, `existing` or `unconfirmed`. The engineer sets it when the task list or a task is written, so the agent asks and never assumes, and nothing is planned or changed while it's `unconfirmed`. |
+| COL-16 | Each task being worked on is detailed in an implementation plan, an HTML page in `implementation/`, which the engineer approves before work starts. A plan that adds or changes a write lists each transaction it will use instead of one statement, with its justification and impact. A plan that changes what a caller sees lists each promise it adds or changes, with the flow that will prove it. A plan never changes a target item. All the work one plan covers is one workstream. |
 | COL-17 | Every implementation plan has a table of all the sub-tasks needed to finish it end to end, in the task list's format, with temporary IDs that exist only in that plan. |
-| COL-18 | Only the engineer deletes a proposal, implementation plan or completion document. A finished plan stays in the folder until the engineer explicitly says to delete it. |
+| COL-18 | Only the engineer deletes a proposal, implementation plan, completion document, or anything in `research/`. A finished plan stays in the folder until the engineer explicitly says to delete it. |
 | COL-19 | A workstream goes to the engineer whole, implemented end to end. Never ask for `done` on part of it unless the engineer asked for that. If an item must be `done` before another in the same workstream or phase, ask first. |
 | COL-20 | A session runs at most one subagent at a time, only when it's justified, and says why before starting it. |
 | COL-21 | Number every finding, piece of feedback, decision, concern, question and warning you report, in chat and in documents. A number means one item for the whole conversation or document: never restart at 1, reuse one, or number any other list. The numbers are for the engineer to point at. Never write one without saying what the item is. |
-| COL-22 | Proposals, implementation plans and completion documents are standalone HTML pages that read like a clear technical blog post: a walkthrough of the problem, the change and the reasoning, so the engineer can decide from the page alone. Every change is shown as code, with syntax highlighting: today's code with its source, what a caller sees before and after, the diff, the new code and its tests. Visual cues each do a job, colour always has a legend, and a change to a flow between services or to states gets a diagram. Each page is checked in a browser before it's sent. |
+| COL-22 | Research targets, proposals, implementation plans and completion documents are standalone HTML pages that read like a clear technical blog post: a walkthrough of the problem, the change and the reasoning, so the engineer can decide from the page alone. Every change is shown as code, with syntax highlighting: today's code with its source, what a caller sees before and after, the diff, the new code and its tests. A research target has no code, so it shows each behaviour as an example. Visual cues each do a job, colour always has a legend, and a change to a flow between services or to states gets a diagram. Each page is checked in a browser before it's sent. |
 
 ---
 
@@ -48,11 +50,13 @@ It draws on three sources:
 1. The engineer's current request.
 2. The repo's `AGENTS.md`.
 3. This standard.
-4. The repo's product and feature docs (PRD, feature specs, task list, proposals, implementation plans, runbooks).
+4. The repo's product and feature docs (the north star, approved research targets, PRD, feature specs, task list, proposals, implementation plans, runbooks).
 5. Existing code in the repo, starting with the canonical examples.
 6. General Go practice.
 
 General best practice never overrides a rule here. If the current request conflicts with the standard, the agent says so before doing it (COL-11).
+
+**Two questions, two sources.** This order answers how the work is done, and there the standard wins. What a feature should do is a different question, settled before the work starts. Research weighs the world's best practice against the project's north star, and the engineer approves the result as the feature's target (RES-2, RES-12). Once approved, the target ranks as a product doc, at item 4, and among those it's the one that says what a feature does: where a feature spec or a PRD says otherwise, the target wins and the other doc is updated. A target never says how to build anything (RES-3), but a rule here can still fix something a caller sees, and then the two conflict. For example, DATA-8 makes a reused idempotency key with a different request the general `conflict` kind, while a target that follows the IETF draft promises a 422. Such a conflict shows when the task is set up or planned. The code follows the standard, the plan and the completion document say the item isn't met, and the change goes to the standard's owner (COL-13), never as an exception taken in the project. If the owner keeps the rule, the target is revised (RES-12).
 
 **Agent instruction files.**
 - Each code repo has one `AGENTS.md` at its root, kept short: the source priority, required reading for each area, and the repo's mandatory rules. [10-adoption.md](10-adoption.md) shows how it's set up.
@@ -62,7 +66,7 @@ General best practice never overrides a rule here. If the current request confli
 
 ## COL-2 · The brief
 
-**Rule.** The engineer starts every task with a brief. A short one is fine; a missing one is not. If the task is on the task list, the brief can just name it, because the list already gives the goal, the acceptance criteria and the scope (COL-15). Any other brief states the scope and its status if the work could affect users, a deployment or stored data.
+**Rule.** The engineer starts every task with a brief. A short one is fine; a missing one is not. If the task is on the task list, the brief can just name it, because the list already gives the goal, the acceptance criteria, the scope and the target items it delivers (COL-15). Any other brief states the scope and its status if the work could affect users, a deployment or stored data, and names the target items it delivers. Only work that changes nothing a feature does has none. A change to what a feature does waits until the feature has an approved target (RES-2).
 
 ```text
 Task:           Admins can cancel a transfer that hasn't reached the provider.
@@ -73,6 +77,7 @@ Completed when: - INITIATED, no provider reference → CANCELLED, operation aban
                 - task check passes
 Scope:          API: existing
 Priority:       correctness, then API shape. Performance is not a concern here.
+Target:         CANCEL-T6 in research/cancelling-a-transfer/target.html
 Read:           DOM-5, DOM-7, DATA-4, HTTP-3; features/transfers.md
 Terms:          transfer, provider reference, operation (domain/doc.go glossary)
 Don't touch:    the custody adapter; the transfers table schema
@@ -84,9 +89,11 @@ Don't touch:    the custody adapter; the transfers table schema
 
 **Rule.** Before writing code, the agent:
 1. runs the security check if one is due (SEC-27);
-2. reads the docs the brief names, the code it will change, and the nearest canonical example of the same kind of thing (handler, repository method, worker);
+2. reads the target items the task delivers (RES-12), the docs the brief names, the code it will change, and the nearest canonical example of the same kind of thing (handler, repository method, worker);
 3. lists every ambiguity it found, each with a proposed answer;
 4. proposes extra cases in the same given/when/then form as the brief.
+
+An ambiguity about what the feature should do is answered from its target first. If the target doesn't answer it, the question still goes to the engineer, and the answer may need the target revised (RES-12). The agent never settles it from what the code does today.
 
 A scope status that's `unconfirmed` is always on that list, and so is a missing one on work that could affect users, a deployment or stored data, because the agent can't work it out from the repo (COL-15).
 
@@ -101,7 +108,7 @@ The engineer answers before any code is written. An ambiguity is a decision that
   1. the promises the task adds or changes become flows (TEST-18), written from the promise, not from the code;
   2. core tests with fakes for business rules;
   3. integration tests for queries (TEST-1).
-- The task updates the area's promise file in `docs/promises` in the same change.
+- The task updates the area's promise file in `docs/promises` in the same change. Each target item it delivers that a caller can see becomes a promise, written from the item, with its edge cases (RES-12).
 - The engineer writes them, approves the agent's draft, or has a separate spec agent write them. **The agent that implements is never their only author.**
 - The implementer shows the tests failing for the right reason before it starts.
 - The implementer may not change an approved test to make it pass. If a test looks wrong, it stops and says which test and why (COL-11).
@@ -129,9 +136,9 @@ require.Equal(t, "the provider refused the payment", testharness.Refusal(t, resp
 - each new abstraction, with the test it passes (03: hides a dependency, enforces an invariant, or has two real users);
 - the order of the sub-tasks (COL-17), and the point where it is cheapest to change course.
 
-When the plan depends on a choice between designs that the engineer must make first, such as the shape of a new table, the agent can put the options in a proposal before writing the plan (COL-22).
+When the plan depends on a choice between designs that the engineer must make first, such as the shape of a new table, the agent can put the options in a proposal before writing the plan (COL-22). A proposal measures each option against the target items the work delivers. The same goes for choosing a technology, such as a database: that's a design choice, made here, after the target, never in the research (RES-3).
 
-A new service always needs explicit approval (HTTP-3). Small changes inside existing structure that aren't on the task list need no plan, but they still need a completion document (COL-9).
+A new service always needs explicit approval (HTTP-3). Small changes inside existing structure that aren't on the task list need no plan, but they still need a completion document (COL-9). One that changes what a feature does still waits for the feature's approved target (RES-2).
 
 **Why.** Structure is expensive to undo and easy for an agent to add. Most "this abstraction isn't needed" review comments come from here.
 
@@ -200,7 +207,7 @@ It covers everything that was implemented, not just the highlights. It's written
 
 | Section | What it says |
 |---|---|
-| Header | The tasks it covers (linked), the plan, the status, the scope with its status (COL-15), and where to review the change (a branch or PR). A small change with no plan or task list entry only needs the last of these. |
+| Header | The tasks it covers (linked), the plan, the target items they deliver (linked to the research), the status, the scope with its status (COL-15), and where to review the change (a branch or PR). A small change with no plan or task list entry only needs the last of these. |
 | Summary | What works now that didn't before, and whether every acceptance criterion is met. Say any bad news here, not just further down. |
 | Acceptance criteria | Every criterion, whether it's met, and the evidence. |
 | Criteria not met | For each one: what's missing, why it's impossible or can't be met, what was tried, what it means for users, and what the engineer needs to decide. Write "None" if they're all met. Not having got to it isn't a reason: finish it first. |
@@ -209,6 +216,7 @@ It covers everything that was implemented, not just the highlights. It's written
 | Database | Everything that changed in what's stored, with the schema and the explanation. See below. Write "None" if nothing stored changed. |
 | Transactions | Every transaction used instead of one statement in the code the workstream touched, and every one it removed. See below. Write "None" if there are none. |
 | Promises | Each promise the work added or changed, with the flow that proves it. Every broken promise the flows found: what was fixed, and what waits for a decision, with the decision it waits for (TEST-18). Write "None" if nothing a caller sees changed. |
+| Target | Each target item the workstream was meant to deliver (RES-12): whether it's now delivered in full, and which flow proves it. If not, what's left, and the task that will deliver it or the rule of this standard that stands in its way (RES-12). Write "None" if the work delivers no target item. |
 | What led to it | The problem, what was found in the code, and how that led to this implementation. |
 | Justification | Each decision, the options not chosen and why, and anything that differs from the plan. |
 | Impact | What changes, and for whom: callers, data, other code, operations. What stays the same. Breaking changes, risks and known limits. |
@@ -353,6 +361,7 @@ for this provider; got 2. Create one wallet per asset"</span></pre></div>
 - a page that fails COL-22's checks, such as a change with no code or a code block with no syntax highlighting;
 - a change to stored data that the Database section doesn't cover;
 - a transaction in the touched code that the Transactions section doesn't list;
+- a target item the work was meant to deliver that the Target section doesn't cover, or one marked delivered that no test proves;
 - too few scenarios to decide from.
 
 ## COL-10 · Review, and moving work to `done`
@@ -382,7 +391,7 @@ Only a clear instruction moves work to `done`:
 **What the review covers.**
 - Four concerns, in this order:
   1. **Works:** the acceptance tests cover the brief.
-  2. **Solves the real problem:** not just the literal request.
+  2. **Solves the real problem:** it delivers the target items it set out to, not just the literal request.
   3. **Fits:** follows the standard, with no new structure that wasn't approved.
   4. **Reads well:** the story test (STY-9), naming and comments.
 - Lint already covers formatting and mechanical style, so review time goes on the four concerns and on the rules lint can't check ([02](02-style-and-naming.md#what-the-lint-config-covers-and-what-it-cant)).
@@ -401,6 +410,7 @@ Only a clear instruction moves work to `done`:
 - **Scope grows**, or a requirement conflicts with an invariant. It raises this as soon as it sees it, not at the end.
 - **A request breaks the standard.** It says "No, but here's what I can do", and offers the closest compliant option.
 - **A scope status doesn't match what it finds**, such as production data behind a scope marked `greenfield` (COL-15). It asks before going on.
+- **The work can't meet its target as written.** The code, a plan or a vendor can't deliver a target item the way the target says. It says so, and the engineer decides: change the plan, or defer the task. It never edits the target to fit the code (RES-12). When a rule of this standard is what stands in the way, the code follows the rule, and the change goes to the standard's owner (COL-1, COL-13).
 - **It is under pressure to skip a step.** Urgency doesn't change the process: "rely on your disciplines" (*The Clean Coder* ch 11).
 
 **Why.** An agent that keeps going produces confident output whatever happens. These are the points where continuing does more harm than stopping.
@@ -411,7 +421,7 @@ Only a clear instruction moves work to `done`:
 
 | Level | The agent may | Typical task types |
 |---|---|---|
-| 0 · Propose | Write a plan or a draft for review; change nothing | security-sensitive code (08), schema migrations, new services |
+| 0 · Propose | Write a plan or a draft for review; change nothing | security-sensitive code (08), schema migrations, new services, a feature's research (11) |
 | 1 · Implement with approval | Implement after the plan is approved; stop at each COL-11 point | new endpoints, new use cases, new job kinds |
 | 2 · Implement and open a PR | Go from brief to PR, with review at the end | tests for existing behaviour, refactors with tests green, lint fixes |
 
@@ -434,7 +444,7 @@ At every level, `completed` is as far as an agent can take work. Only the engine
 
 ## COL-14 · Clear language, practical examples, code sources
 
-**Rule.** Everything written for a person uses clear, approachable language, shows a practical example, and says where in the code it comes from. That covers proposals, plans, questions, reports, completion documents, explanations, findings, PR descriptions and review comments, whether an agent or an engineer wrote them. Proposals, implementation plans and completion documents also follow COL-22: they're HTML walkthroughs that show every change as code.
+**Rule.** Everything written for a person uses clear, approachable language, shows a practical example, and says where in the code it comes from. That covers research targets, critiques and red team files, proposals, plans, questions, reports, completion documents, explanations, findings, PR descriptions and review comments, whether an agent or an engineer wrote them. A research document's sources are outside the code, so it says where in its source each claim comes from (RES-4). Research targets, proposals, implementation plans and completion documents also follow COL-22: they're HTML walkthroughs. A target shows every behaviour as an example, and the other three show every change as code.
 
 Write for a smart colleague who is new to this code. If they have to read something twice, or ask what it means, it isn't finished.
 
@@ -456,11 +466,13 @@ Write for a smart colleague who is new to this code. If they have to read someth
 - Name the function too if the document will outlive the commit, because line numbers move.
 - Say how far you checked, in these terms: **tested** (reproduced by running code), **read the code** (confirmed by reading the source) or **reported** (found by a research pass and not yet independently checked).
 - If you have no source, say so: "I haven't found where this happens yet."
+- In research, the sources are outside the project. Cite each one with its passage, version and the date it was read (RES-4). A research claim is **reported** until the critic has checked it at its source, and then it carries the critic's verdict (RES-7).
 
 **What each piece of writing must say.**
 
 | Writing | Must say |
 |---|---|
+| Research target (RES-6) | What the feature should be, as target items, each with the goal it serves, the claims behind it and its edge cases; how the world does it; the options not taken and why; what the critic and the red team found; and what you need from the engineer |
 | Proposal or plan (COL-5, COL-22) | The problem, today's code and the new code, what it costs, the options not chosen and why, and what you need from the reader |
 | Explanation | What happens, step by step and in order, then why it matters, then where it is in the code |
 | Finding or bug | What goes wrong, what triggers it, what should happen, whether real code can hit it, where it is, and how far you checked |
@@ -585,6 +597,8 @@ The gofi issue list behind this standard shows the cost. Its first versions used
 
 **Rule.** Each project keeps one task list: `tasklist.md`, at the root of its docs repo, or of its code repo if it has no separate one. It holds every task needed to take the project from start to finish, and it stays up to date as the work moves. It usually lasts the project's whole life. If a project has run long and grown large, a task list may cover a significant portion of it instead, and says so at the top. For example: "remaining work after admin auth and tenancy revamp".
 
+Its tasks come from research (RES-12). Once the engineer approves a feature's target, the agent reads the code, and the gap between the target and what exists becomes that feature's tasks. Each task names the target items it delivers. Every target item is delivered by a task, or is already met (see the tracker below). A feature still being researched has no tasks yet: they're written once its target is approved (RES-2). Work that changes nothing a feature does, such as a fix that `task check` asks for, needs no target and goes on the list straight away.
+
 The file has two parts, in this order:
 1. **The tracker:** one summary table of every task, grouped by phase.
 2. **The task sections:** one section per task, linked from the tracker, with the details.
@@ -637,6 +651,14 @@ For example:
 | [TRF-015](#trf-015) | Test the wallet feature end to end | 3 · Wallets | API: greenfield, Admin: greenfield, Web: existing | P0 | TRF-014 | `done` |
 | [TRF-016](#trf-016) | Add a new asset and one-coin `acme` wallets | 3 · Wallets | API: greenfield | P0 | TRF-015 | `inprogress` |
 | [TRF-017](#trf-017) | Send funds through the Product API | 4 · Outflows | API: unconfirmed | P0 | TRF-015 | `todo` |
+```
+
+**Already met.** A target item the code already meets gets no task. A list under the tracker names it, with its target and the flow that proves it. An item with no flow to prove it isn't on this list: it gets a task to write its promise and its flow (RES-12).
+
+```markdown
+**Already met**
+- HOLD-T1 (a caller can list the assets a wallet holds), in research/holding-assets/target.html:
+  proved by `TestWallet_ListsTheAssetsItHolds`.
 ```
 
 **Dependencies only point up the list.** A newer task, further down the list, can depend on older tasks above it. An older task never depends on a newer one. If a task turns out to need one below it, the order is wrong, so move the needed task up.
@@ -695,6 +717,7 @@ Each task has one section, with these fields. Add more if the task needs them.
 |---|---|
 | Problem statement | What's wrong or missing today, and who it affects. |
 | Goal | What will be true when the task is finished. |
+| Target | The target items it delivers, linked to the research (RES-12). Write "None" only for work that changes nothing a feature does, such as a fix to the build (RES-2), and say why. |
 | Requirements | What the work must include, and any limits on how it's done. |
 | Acceptance criteria | Statements someone can check. They're the "Completed when" of the brief (COL-2), and they become the tests (COL-4). |
 | Breaking changes | What callers must change, or "None". |
@@ -715,6 +738,9 @@ that receives both USDC and USDT.
 
 **Goal.** Customers can hold the new asset on `acme`, and every `acme` wallet holds exactly one coin,
 chosen when the wallet is created.
+
+**Target.** HOLD-T3 (a wallet holds only the assets its provider can hold) and HOLD-T4 (a caller who asks
+for more is told what to do instead), in [research/holding-assets/target.html](research/holding-assets/target.html).
 
 **Requirements.**
 - Map the new asset to `acme`'s code, `NEW`.
@@ -738,7 +764,7 @@ The `<a id>` line keeps the tracker's link working if the title changes.
 ### Keeping it up to date
 
 - Change the status when the work changes, not at the end of a phase.
-- New work goes on the list when it's found, as `todo`, in the phase that needs it.
+- New work goes on the list when it's found, as `todo`, in the phase that needs it. Work that would change what a feature should be, not just how it's built, goes back to the feature's research as a revision of its target (RES-12), and its tasks follow from that.
 - The engineer decides what's on the list: adding, cancelling or deferring a task, and changing a priority, an acceptance criterion or a scope status. The agent proposes these and may move a task's status as the work goes, up to `completed`. Only the engineer's instruction moves it to `done` (COL-10).
 - Don't keep counts by hand. Anyone who needs a count can get it from the table.
 
@@ -753,7 +779,7 @@ A scope status exists because a wrong guess costs real work either way. An agent
 
 Without one format, each project's list drifts its own way. Across three codebases, the file had two names (`tasklist.md`, `PROJECT_TASKS.md`), the plans folder had two spellings (`implementation/`, `implementations/`), each list added its own statuses (such as `revalidate` and `code-complete`), and only one tracker linked to its sections.
 
-**How it's checked.** A person checks it in review, using the phase test above. A script could check the mechanical parts: every row has a section, every dependency exists and is above its task, every status is one of the seven, and every scope has one of the three scope statuses. That script isn't built yet. Only the engineer can tell whether a scope status is true.
+**How it's checked.** A person checks it in review, using the phase test above. A script could check the mechanical parts: every row has a section, every dependency exists and is above its task, every status is one of the seven, every scope has one of the three scope statuses, every task names its target items or says why it has none, and every item of an approved target has a task or is on the "Already met" list with its flow. That script isn't built yet. Only the engineer can tell whether a scope status is true.
 
 ## COL-16 · The implementation plan
 
@@ -774,15 +800,15 @@ A plan written in Markdown before COL-22 stays as it is, unless the engineer ask
 
 | Section | What it says |
 |---|---|
-| Header | The tasks it covers (linked), its status, the repos it touches, its proposal if there was one, and a link to the completion document once there is one (COL-9). |
+| Header | The tasks it covers (linked), the target items they deliver (linked to the research), its status, the repos it touches, its proposal if there was one, and a link to the completion document once there is one (COL-9). |
 | Summary | What's being done and why, in a few sentences, ending with what you need from the engineer (COL-22). |
 | Sub-task table | Every sub-task needed to finish the plan end to end (COL-17). |
 | The issue today | How the code behaves now, with the code copied from the repo, its source, and an example of what goes wrong. |
 | What changes and what doesn't | The behaviour that changes, shown as code (COL-22), and what callers can rely on staying the same. |
 | Keeping what exists working | Only for a scope marked `existing` (COL-15): how data moves, what callers must change, the order of the deploy, and the way back. |
-| Decisions | Each choice: the options, the one taken and why. Open ones are the engineer's to answer (COL-3). |
+| Decisions | Each choice: the options, the one taken and why. Open ones are the engineer's to answer (COL-3). A choice is about how to reach the target, never what the target is: where the plan can't meet a target item as written, it says so here, and the engineer decides (COL-11, RES-12). |
 | Transactions | Only for a plan that adds or changes a write: each transaction it will use instead of one statement, with the use case, the justification and the impact. See below. |
-| Promises | Only for a plan that changes what a caller sees: each promise it adds or changes, from the API description, the feature document or the design, with the flow that will prove it (TEST-18). |
+| Promises | Only for a plan that changes what a caller sees: each promise it adds or changes, from the target items it delivers, the API description, the feature document or the design, with the flow that will prove it (TEST-18). |
 | Sub-task sections | One section per row of the table, in the same order (COL-17). |
 | Risks | What could go wrong, and what we'd do about it. |
 | Out of scope | What this plan won't do, and where that work goes instead. |
@@ -820,7 +846,7 @@ Here's an entry. It's invented.
 
 ### When the work is `done`
 
-A plan describes the work, not the system. Once the engineer marks the work `done`, the code and the feature docs are the truth.
+A plan describes the work, not the system. Once the engineer marks the work `done`, the approved target says what the feature should be, and the code and the feature docs say what it is.
 
 1. Move anything that must last into the permanent docs: behaviour into the feature docs, and vendor facts into the vendor doc.
 2. Set the status in the plan's header to `done`. A plan marked `done` describes past work, so don't follow it as instructions.
@@ -833,6 +859,8 @@ A plan that covers several tasks is finished when the engineer has marked the la
 **How it's checked.** A person checks it in review. These go back:
 - a task marked `inprogress` with no linked plan;
 - a plan for a scope that's still `unconfirmed`;
+- a plan for a task whose feature has no approved target, unless the task changes nothing a feature does (RES-2);
+- a plan that changes a target item;
 - a plan whose tasks are all `done`, but whose header doesn't say so;
 - a plan that adds or changes a write, with a transaction it doesn't list, or an entry without its justification or impact;
 - a plan that changes what a caller sees, without the promises it adds or changes;
@@ -983,7 +1011,7 @@ provider; got 2. Create one wallet per asset"</span></code></pre></div>
 
 ## COL-18 · Only the engineer deletes a plan
 
-**Rule.** Never delete an implementation plan unless the engineer has explicitly told you to delete it. This holds even when all its tasks are `done`, and however old it is. The same goes for a proposal or a completion document. The engineer can delete one whenever it's out of date or no longer needed, and nothing depends on it, so a link left behind does no harm. Moving it out of the folder or emptying it counts as deleting it. Don't add a script, hook or CI job that deletes plans either.
+**Rule.** Never delete an implementation plan unless the engineer has explicitly told you to delete it. This holds even when all its tasks are `done`, and however old it is. The same goes for a proposal, a completion document, the north star, and every file in a research folder: a brief, a target, a critique, a red team file, a ledger or a test (RES-2). A revised target keeps the version it replaced, as `target-<date>.html` marked `superseded` (RES-12). The engineer can delete a proposal, a plan, a completion document or a superseded target whenever it's out of date or no longer needed. Nothing depends on one, so a link left behind does no harm. An approved target and the north star are different, because tasks, plans and promise files point at them. A target is deleted only when its feature is dropped, and the same change cancels the feature's open tasks and takes the target out of the promise files' sources. The north star is replaced, not just deleted, because no research can run without one (RES-1). Moving it out of the folder or emptying it counts as deleting it. Don't add a script, hook or CI job that deletes plans either.
 
 | The engineer says | Delete the plan? |
 |---|---|
@@ -996,7 +1024,7 @@ When the engineer does say to delete a plan, delete the file and remove the link
 
 **Why.** A plan holds things the code can't show, such as the options not chosen and why, and the engineer decides when those are no longer needed. Deleting can also lose a plan for good. Git history only keeps a plan that was committed, and a squash merge drops a plan that was added and deleted on the same branch.
 
-**How it's checked.** A person checks it in review: a change that deletes a plan goes back, unless the engineer asked for it. No script can tell whether they asked.
+**How it's checked.** A person checks it in review: a change that deletes a plan, a proposal, a completion document or a research file goes back, unless the engineer asked for it. No script can tell whether they asked.
 
 ## COL-19 · A workstream goes to the engineer whole
 
@@ -1026,7 +1054,7 @@ For a plan that covers `TRF-016` and `TRF-017`:
 **Rule.** A working session may run one subagent at a time besides itself, and only when it's justified. This covers anything that starts another agent, such as a fork, a background agent or a workflow, so a tool that starts several at once breaks the limit. Another can start once the first has finished and its result has been read. Only the engineer's explicit instruction raises the limit, and only for that request.
 
 A subagent is justified only when one of these is true. The agent says which, in one line, before it starts one:
-- **It needs a fresh read:** a review or acceptance tests that mustn't be shaped by the implementer's reasoning (COL-4, COL-10).
+- **It needs a fresh read:** a review or acceptance tests that mustn't be shaped by the implementer's reasoning (COL-4, COL-10), or a research role: the critic, a red team or the final audit, which mustn't be shaped by the researcher's (RES-5).
 - **It's a side job the session shouldn't wait on,** such as a long security check (SEC-27), while the session gets on with other work.
 - **It means reading across many files,** and only the conclusion is needed.
 
@@ -1036,6 +1064,9 @@ A subagent is justified only when one of these is true. The agent says which, in
 | Running `task check` | No. Run it. |
 | Finding every caller of a function | No. Search for it. |
 | Reviewing a diff with fresh context before sending it | Yes, one. |
+| Starting a research's critic, then its red teams, then its final audit | Yes, one at a time, each after the last has finished, and never a fork, which copies the researcher's conversation (RES-5). |
+| Starting a research's two red teams together, to finish faster | No. One at a time, and the second never reads the first's file. |
+| A research role the engineer starts in a session of its own | It isn't a subagent: the engineer started it. It's still one role at a time. |
 | Splitting a feature between four agents to finish faster | No. Speed alone isn't a reason. |
 | An audit with five groups to check | One group at a time, in the session or in one subagent. |
 | The engineer says "Review this with three agents." | Yes, for that request. |
@@ -1046,7 +1077,7 @@ A subagent is justified only when one of these is true. The agent says which, in
 
 ## COL-21 · Number every item, and never use the number alone
 
-**Rule.** When you report findings, feedback, decisions, concerns, questions, proposals, risks or warnings, give each one a number. This applies wherever you write for a person (COL-14): replies in a chat or session, reports, proposals, plans, completion documents, audits, review comments and PR descriptions. An item is anything the engineer might want to answer, accept, reject or ask about on its own.
+**Rule.** When you report findings, feedback, decisions, concerns, questions, proposals, risks or warnings, give each one a number. This applies wherever you write for a person (COL-14): replies in a chat or session, reports, research targets, critiques, red team files, ledgers, proposals, plans, completion documents, audits, review comments and PR descriptions. An item is anything the engineer might want to answer, accept, reject or ask about on its own.
 
 **How to number.**
 - Use plain numbers: 1, 2, 3.
@@ -1054,7 +1085,7 @@ A subagent is justified only when one of these is true. The agent says which, in
 - A number belongs to one item for as long as the conversation or document lasts. When you report the items again, they keep their numbers. An item that's resolved, withdrawn or found to be wrong keeps its number too, and the number is never given to another item.
 - When an updated document goes back to the engineer (COL-10), every item still in it keeps its number, and new items carry on from the highest number used.
 - To mention a document's item in a chat, use the document's number and name the document: "4 in the completion document (…)".
-- Something that already has an ID of its own, such as a task (COL-15) or a sub-task in a plan (COL-17), keeps that ID and gets no number.
+- Something that already has an ID of its own, such as a task (COL-15), a sub-task in a plan (COL-17), or a research's target item, claim, unmarked statement, objection, attack or dispute (RES-6 to RES-10), keeps that ID and gets no number. Like a number, the ID always comes with what it is.
 - Number only the items. Any other list in the same reply or document, such as next steps or a suggested order of work, uses bullets, so a number never means two things.
 
 **The numbers are for the engineer, not the writer.** They let the engineer point at an item without retyping it: "fix 4", "agree with 2, not 5", "what do you mean in 7?". They're never a shorthand for the writer.
@@ -1101,9 +1132,9 @@ Questions:
 
 **How it's checked.** Before sending anything, the writer finds every item number in it, including in summary lines and next steps, and checks that each one says what the item is. A person checks it too, because no linter can. In review (COL-10), a report or document goes back if it has an unnumbered item, a number used for two items, or a number with nothing next to it saying what it is. In a chat, the engineer points it out and the agent rewrites the reply.
 
-## COL-22 · Proposals, plans and completion documents are walkthroughs
+## COL-22 · Targets, proposals, plans and completion documents are walkthroughs
 
-**Rule.** The engineer makes decisions from three documents: a proposal (which design to build), an implementation plan (whether to start) and a completion document (whether the work is `done`). Each one teaches the reader the problem, the change and the reasoning, so they can decide from the document alone, without a round of questions to work out what it means. All three:
+**Rule.** The engineer makes decisions from four documents: a research target (what the feature should be), a proposal (which design to build), an implementation plan (whether to start) and a completion document (whether the work is `done`). Each one teaches the reader the problem, the change and the reasoning, so they can decide from the document alone, without a round of questions to work out what it means. All four:
 - read like a clear technical blog post: a walkthrough in plain words, not a changelog of edits or a research paper;
 - show every change as code: the code today, what a caller sees before and after, the change as a diff, the new code and its tests;
 - use visual cues that each do a job: before and after, colour with a legend, sample rows, walkthroughs and diagrams;
@@ -1111,8 +1142,11 @@ Questions:
 
 COL-14's language rules apply to every sentence in them, and COL-21's numbering applies to every item.
 
+A research target has no code to show, because it says what a feature should be, not how it's built (RES-3). Wherever this rule says to show a change as code, a target shows each behaviour as an example instead: what a user or caller does, what they see, and what happens when something fails, with an invented person's story where a flow needs one. Every other part of this rule applies to it as written.
+
 | Document | Where | Written when | The engineer decides |
 |---|---|---|---|
+| Research target (RES-6) | `research/<feature>/target.html` | Before any task for the feature is written, once the critic, the red team and the final audit are answered (RES-2, RES-11) | Whether this is what the feature should be, and each decision evidence couldn't settle |
 | Proposal | `implementation/<topic>-proposal.html` | The engineer must choose between designs before a plan can be approved, such as the shape of a new table (COL-5) | Which option to build |
 | Implementation plan (COL-16) | `implementation/<topic>.html` | Before work on a task starts | Whether to start the work as planned |
 | Completion document (COL-9) | `completion/<topic>.html` | As soon as a workstream is `completed` | Whether it's `done`, or needs more work, a correction or a revamp |
@@ -1199,8 +1233,8 @@ HTML can show what Markdown can't. Each cue below has a job. Use the ones this w
 
 - It stands alone, like a Markdown file: one `.html` file with its styles and any scripts inside it. It needs no build step, shares no files with other documents, and loads nothing from the internet.
 - If the work reads better in more than one file, use more than one. Each still stands alone.
-- Its header links to the documents it belongs with, by relative path: its tasks, and its proposal, plan or completion document.
-- Nothing depends on it, so the engineer can delete it when it's no longer needed (COL-18).
+- Its header links to the documents it belongs with, by relative path: its tasks, its research target, and its proposal, plan or completion document.
+- A proposal, a plan or a completion document has nothing depending on it, so the engineer can delete it when it's no longer needed. An approved target does, so it's deleted only when its feature is dropped (COL-18).
 
 Here's how a plan's page starts. It's invented, based on `TRF-016` (COL-15). Start from these styles or your own, as long as yours do the same jobs.
 
@@ -1257,13 +1291,13 @@ Here's how a plan's page starts. It's invented, based on `TRF-016` (COL-15). Sta
 
 ### Check it in a browser
 
-Before sending a proposal, a plan or a completion document, open it with [Playwright MCP](https://github.com/microsoft/playwright-mcp), which this standard requires. Playwright MCP blocks `file:` URLs by default (tested on v0.0.82), so serve the documents first. Serve the folder that holds `implementation/` and `completion/`, so the links between documents work. This or any other local server will do:
+Before sending a research target, a proposal, a plan or a completion document, open it with [Playwright MCP](https://github.com/microsoft/playwright-mcp), which this standard requires. Playwright MCP blocks `file:` URLs by default (tested on v0.0.82), so serve the documents first. Serve the folder that holds `research/`, `implementation/` and `completion/`, so the links between documents work. This or any other local server will do:
 
 ```sh
 python3 -m http.server 8321 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8321/implementation/<topic>.html` or `http://127.0.0.1:8321/completion/<topic>.html`, then do all of these. Playwright's page snapshot isn't enough, because it can't show the layout.
+Open `http://127.0.0.1:8321/research/<feature>/target.html`, `http://127.0.0.1:8321/implementation/<topic>.html` or `http://127.0.0.1:8321/completion/<topic>.html`, then do all of these. Playwright's page snapshot isn't enough, because it can't show the layout.
 - Take a full-page screenshot and look at it. Don't give it a file name, so it goes to Playwright's output folder and not into the project.
 - On a long page, also look at it one screen at a time, with a screenshot of each screen as you scroll, or of each section. A full-page screenshot of a long page shrinks too far to read, and past about 16,000 pixels Chromium starts repeating the top of the page in it (tested on a plan 24,700 pixels tall).
 - Read the browser console for errors.

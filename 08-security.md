@@ -38,7 +38,7 @@ The short version: no hard-coded secrets, no secrets in logs, no tenant IDs from
 | SEC-24 | Capability tokens and links are bound to their tenant and resource, expire, and are redeemed atomically when single-use. | project test |
 | SEC-25 | Secrets stay out of URL errors, comparisons are constant-time, and GET endpoints don't return secrets to roles that don't need them. | review |
 | SEC-26 | Security audits follow `security-audit.md`: read-only until findings are approved, and a finding counts only once it's proven. | review |
-| SEC-27 | The project's primary dependencies are checked against attack publications, exploited-vulnerability lists and CVEs at least every 7 days. Their own dependencies aren't looked up. `security-checks.md` records each run, and the next work to start runs any check that's due. | review |
+| SEC-27 | The project's primary dependencies are checked against attack publications, exploited-vulnerability lists and CVEs at least every 7 days. Their own dependencies aren't looked up. `security-checks.md` records each run, and the next work to start runs any check that's due. A research session reads no project files, so it doesn't run the check (RES-3). | review |
 
 ---
 
@@ -633,6 +633,7 @@ The audit runs in order: understand the product, map the attack surface, check e
 
 **When it runs.**
 - Before any work starts, whether it's a task or a small change, the agent reads `security-checks.md`, beside `tasklist.md`.
+- Research isn't work on the project (RES-3). A research session reads no project files, so it doesn't read this file or run the check, and a check that's due stays due for the next session that works on the code.
 - If today is on or after the top row's "Next due" date, or there's no file or no row, the check is due. The agent runs it first, as part of the work. Otherwise it carries on.
 - It also runs early if the engineer asks, or if the agent learns of an exploited vulnerability in something the project uses.
 - If it can't run, such as with no network, the agent says so under "Warnings" (COL-8) and adds no row, so it stays due.

@@ -2,11 +2,11 @@
 
 These are the instructions for writing Go services, for engineers and for the coding agents that work with them. A rule applies when a project has the thing it talks about, so a project with no HTTP server skips the HTTP rules.
 
-They don't depend on any company, host, cloud, CI product, git forge, operating system or coding agent. A project needs git, Go and [Task](https://taskfile.dev), and any agent that can read a file can follow them. Agents also need [Playwright MCP](https://github.com/microsoft/playwright-mcp), to check proposals, plans and completion documents in a browser (COL-22).
+They don't depend on any company, host, cloud, CI product, git forge, operating system or coding agent. A project needs git, Go and [Task](https://taskfile.dev), and any agent that can read a file can follow them. Agents also need [Playwright MCP](https://github.com/microsoft/playwright-mcp), to check research targets, proposals, plans and completion documents in a browser (COL-22).
 
 **Owner:** Michael Olofinjana (COL-13).
 
-It covers how a repository is laid out, how code is named and shaped, how business concepts are modelled, and how errors, HTTP, background work, persistence and tests are written.
+It covers how a feature is researched before it's built, how a repository is laid out, how code is named and shaped, how business concepts are modelled, and how errors, HTTP, background work, persistence and tests are written.
 
 The libraries [`errx`](https://github.com/michaelolof/errx), [`gofi`](https://github.com/michaelolof/gofi) (v0.10.4 or later) and [`enumx`](https://github.com/michaelolof/enumx) are part of the vocabulary. The standard says how to use them; it doesn't replace them.
 
@@ -48,7 +48,7 @@ In your CI, add a job that installs Go and Task, and runs `task check`. Then mar
 
 Anyone who clones the project, person or agent, runs `task setup` once. It changes no tracked files on an up-to-date project. It only turns on the git hook, which git doesn't copy between clones.
 
-Each agent also needs [Playwright MCP](https://github.com/microsoft/playwright-mcp), to check proposals, plans and completion documents in a browser (COL-22). `task setup` doesn't install it, because it belongs to the agent's setup, not the project.
+Each agent also needs [Playwright MCP](https://github.com/microsoft/playwright-mcp), to check research targets, proposals, plans and completion documents in a browser (COL-22). `task setup` doesn't install it, because it belongs to the agent's setup, not the project.
 
 ### What changes in the project
 
@@ -338,7 +338,8 @@ Following one cancel request through those files:
 | [08 · Security](08-security.md) | Authentication, tenant isolation, secrets, crypto, input and outbound calls, logging of sensitive data, dependencies | SEC-* |
 | [security-audit.md](security-audit.md) | The prompt for running a multi-tenant security audit, and the checklist for writing secure code | SEC-26 |
 | [10 · Adoption](10-adoption.md) | How a project consumes the standard, and what makes it mandatory for agents and people | ADO-* |
-| [09 · Collaboration](09-collaboration.md) | How an engineer and an agent take a task from brief to `done`: brief, questions, tests first, plan, `completed` and `done`, completion document, review, stop rules, autonomy, clear language, task lists, implementation plans, workstreams, numbering what's reported, how proposals, plans and completion documents are written | COL-1…22 |
+| [11 · Research](11-research.md) | What comes before any task: the project's north star, and each feature researched from the world's best practice without reading the code. A researcher writes the target, a critic checks every claim at its source, a red team tries to break it, the blue team answers with evidence, and the engineer approves it. The gap to the code then becomes the task list | RES-1…12 |
+| [09 · Collaboration](09-collaboration.md) | How an engineer and an agent take a task from brief to `done`, once its feature's target is approved: brief, questions, tests first, plan, `completed` and `done`, completion document, review, stop rules, autonomy, clear language, task lists, implementation plans, workstreams, numbering what's reported, how research targets, proposals, plans and completion documents are written | COL-1…22 |
 | [lint/.golangci.yml](lint/.golangci.yml) | The shared golangci-lint v2 config, the standard's own [`requiredtag`](lint/requiredtag) and [`wrapgaps`](lint/wrapgaps) plugins, and its structural [analyzers](lint/analyzers) | |
 | [decisions.md](decisions.md) | What was decided, and the few things still parked | |
 | [RULES.md](RULES.md) | Every rule on one page, generated from the tables in each document. It's what an agent loads first. | |
@@ -347,10 +348,11 @@ Following one cancel request through those files:
 | [tools/archcheck](tools/archcheck) | The checks that need the whole module or files that aren't Go, run by `task standards:check` (TEST-13) | |
 | [tools/testpackages](tools/testpackages) | Lists the packages that have one kind of test, so `task test:integration` runs only those (TEST-1) | |
 
-There are 165 rules. Each has an ID, so a review comment or an agent can cite one: "violates ERR-3".
+There are 177 rules. Each has an ID, so a review comment or an agent can cite one: "violates ERR-3".
 
 ## How to use it
 
+- **Deciding what a feature should be:** read [11 · Research](11-research.md) before any task for it exists. Research comes first, and it doesn't read the code.
 - **Writing code:** read this README and the area you're touching. Each area starts with a rules-at-a-glance table, and every rule has a "do" and a canonical example.
 - **Reviewing:** cite rule IDs. A correction that keeps recurring is a sign the rule should be enforced by a tool. Add a check, not another comment.
 - **Agents:** load [RULES.md](RULES.md) and the area documents for what you're changing, and treat the canonical snippets as templates. Stamps in the snippets are examples only. Never copy or continue them: write `__STAMP__` and run `task stamps` (ERR-1).

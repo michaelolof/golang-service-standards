@@ -1,7 +1,7 @@
 # Orders: what callers are promised
 
 **Callers:** the tenant's app, with a key that has `orders:write` and `orders:read`; an operator; and the payment provider's webhooks.
-**Sources:** the API description, and `docs/features/orders.md`.
+**Sources:** the target in `research/placing-an-order/target.html`, the API description, and `docs/features/orders.md`.
 **Operations:** `POST /api/v1/orders` · `GET /api/v1/orders/{order_id}` · `POST /api/v1/orders/{order_id}/cancel` · `GET /admin/orders/{order_id}`
 
 | ID | Promise | Varies by | Edge cases a caller can meet | Proved by |
